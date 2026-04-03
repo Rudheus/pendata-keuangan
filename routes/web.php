@@ -3,11 +3,7 @@
 use App\Http\Controllers\KeuanganController;
 use Illuminate\Support\Facades\Route;
 
-Route::get('/', function () {
-    return view('welcome');
-});
-Route::get('/dashboard', function () {
-    return view('dashboard');
-});
 Route::get('/', [KeuanganController::class, 'index']);
-Route::post('/keuangan', [KeuanganController::class, 'store']);
+Route::post('/', [KeuanganController::class, 'store']);
+Route::get('/tambah', [KeuanganController::class, 'create']);
+Route::get('/transaksi', [KeuanganController::class, 'transaksi']);

@@ -7,7 +7,7 @@ use Illuminate\Database\Eloquent\Model;
 class Transaction extends Model
 {
     //
-    protected $fillable = ['account_id', 'category_id', 'amount', 'description', 'date'];
+    protected $fillable = ['account_id', 'category_id', 'tipe', 'jumlah', 'tanggal', 'deskripsi'];
     function category()
     {
         return $this->belongsTo(Category::class);

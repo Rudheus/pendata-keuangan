@@ -16,11 +16,11 @@ return new class extends Migration
         Schema::create('transactions', function (Blueprint $table) {
             $table->id();
             $table->foreignId('account_id')->constrained('accounts')->onDelete('cascade');
-            $table->foreignId('category_id')->constrained('categors')->onDelete('cascade');
+            $table->foreignId('category_id')->constrained('categories')->onDelete('cascade');
             $table->enum('tipe', ['pemasukan', 'pengeluaran']);
             $table->decimal('jumlah', 15, 2);
-            $table->text('deskripsi')->nullable();
             $table->date('tanggal');
+            $table->text('deskripsi')->nullable();
             $table->timestamps();
         });
     }
