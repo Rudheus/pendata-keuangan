@@ -9,5 +9,5 @@ Route::get('/', function () {
 Route::get('/dashboard', function () {
     return view('dashboard');
 });
-Route::get('/keuangan', [KeuanganController::class, 'index']);
+Route::get('/', [KeuanganController::class, 'index']);
 Route::post('/keuangan', [KeuanganController::class, 'store']);
