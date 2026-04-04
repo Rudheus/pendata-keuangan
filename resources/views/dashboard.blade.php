@@ -26,14 +26,16 @@
         <aside class="w-64 bg-slate-800 text-white flex flex-col">
             
             <div class="p-6 border-b border-slate-700">
-                <h2 class="text-2xl font-bold">Kopi Kampus💸</h2>
+                <h2 class="text-2xl font-bold">MahMoneh</h2>
             </div>
 
             <nav class="flex-1 px-4 py-6 space-y-2 border-solid-3 border-blue-500 hover:border-blue-700">
                 <a href="{{ url('/') }}" class="block px-4 py-3 rounded-lg bg-slate-700 hover:bg-slate-600 transition border-block-3 border-blue-500">
                     📊 Dashboard
                 </a>
-                
+                <a href="{{ url('/') }}" class="block px-4 py-3 rounded-lg hover:bg-slate-600 ">
+                    🏦 Bank
+                </a>
                 <a href="{{ url('/transaksi') }}" class="block px-4 py-3 rounded-lg hover:bg-slate-700 transition
                 ">
                     📝 Transaksi
@@ -48,9 +50,22 @@
                     <span>+</span> Tambah Data
             </a>
             </header>
-            <div>
-               
-            </div>
+                <div class="bg-white p-6 rounded-xl shadow-sm">
+                    <h3 class="text-lg font-bold mb-4">Overview</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                        <div class="bg-green-100 p-4 rounded-lg shadow-sm">
+                            <h4 class="text-sm font-semibold text-green-700">Total Pemasukan</h4>
+                            <p class="text-xl font-bold text-green-900">Rp 5.000.000</p>
+                        </div>
+                        <div class="bg-red-100 p-4 rounded-lg shadow-sm">
+                            <h4 class="text-sm font-semibold text-red-700">Total Pengeluaran</h4>
+                            <p class="text-xl font-bold text-red-900">Rp 3.500.000</p>
+                        </div>
+                        <div class="bg-blue-100 p-4 rounded-lg shadow-sm">
+                            <h4 class="text-sm font-semibold text-blue-700">Saldo Bersih</h4>
+                            <p class="text-xl font-bold text-blue-900">Rp 1.500.000</p>
+                        </div>
+                </div>
             <div class="p-8">
                 <div class="bg-white p-6 rounded-xl shadow-sm">
                     <h3 class="text-lg font-bold mb-4">Riwayat Terakhir</h3>
@@ -65,10 +80,8 @@
                         </thead>
                         <tbody>
                             @foreach ($transactions as $transaction)
-                                {{-- Logika warna baris: jika pemasukan hijau, jika tidak (pengeluaran) merah --}}
+                                
                                 <tr class="{{ $transaction->tipe == 'pemasukan' ? 'bg-green-50' : 'bg-red-50' }}">
-                                    
-                                    {{-- Menampilkan tanggal yang diinput user --}}
                                     <td class="border-b p-2">
                                         {{ \Carbon\Carbon::parse($transaction->tanggal)->format('d M Y') }}
                                     </td>
@@ -84,8 +97,7 @@
                                 </tr>
                             @endforeach
                         </tbody>
-                    </div>
-
+                </div>
             </div>
         </main>
     </div>
