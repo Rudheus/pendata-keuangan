@@ -33,14 +33,14 @@
                 <a href="{{ url('/') }}" class="block px-4 py-3 rounded-lg bg-slate-700 hover:bg-slate-600 transition border-block-3 border-blue-500">
                     📊 Dashboard
                 </a>
-                <a href="{{ url('/') }}" class="block px-4 py-3 rounded-lg hover:bg-slate-600 ">
-                    🏦 Bank
-                </a>
+                
                 <a href="{{ url('/transaksi') }}" class="block px-4 py-3 rounded-lg hover:bg-slate-700 transition
                 ">
                     📝 Transaksi
                 </a>
-
+                <a href="{{ url('/bank') }}" class="block px-4 py-3 rounded-lg hover:bg-slate-600 ">
+                    🏦 Bank
+                </a>
                 </nav>
         </aside>
        <main class="flex-1 flex flex-col overflow-y-auto">
@@ -50,55 +50,74 @@
                     <span>+</span> Tambah Data
             </a>
             </header>
-                <div class="bg-white p-6 rounded-xl shadow-sm">
-                    <h3 class="text-lg font-bold mb-4">Overview</h3>
-                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-                        <div class="bg-green-100 p-4 rounded-lg shadow-sm">
-                            <h4 class="text-sm font-semibold text-green-700">Total Pemasukan</h4>
-                            <p class="text-xl font-bold text-green-900">Rp 5.000.000</p>
+                <div class="bg-white p-6 rounded-xl shadow-xl/100 ">
+                    
+                    <div class="border-l-4 border-b-4 border-blue-500 mt-6 p-6 rounded-lg bg-white shadow-blue-500/50">
+                        
+                        <h3 class="text-lg font-bold mb-6 text-slate-800">Overview Keuangan</h3>
+
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                            
+                            <div class="bg-green-100 p-4 rounded-lg shadow-sm border-l-4 border-green-500">
+                                <h4 class="text-sm font-semibold text-green-700 uppercase tracking-wider">Total Pemasukan</h4>
+                                <p class="text-xl font-bold text-green-900 mt-1">
+                                Rp {{ number_format($total_pemasukan, 0, ',', '.') }}
+                                </p>
+                            </div>
+
+                            <div class="bg-red-100 p-4 rounded-lg shadow-sm border-l-4 border-red-500">
+                                <h4 class="text-sm font-semibold text-red-700 uppercase tracking-wider">Total Pengeluaran</h4>
+                                <p class="text-xl font-bold text-red-900 mt-1">
+                                    Rp {{ number_format($total_pengeluaran, 0, ',', '.') }}
+                                </p>
+                            </div>
+
+                            <div class="bg-blue-100 p-4 rounded-lg shadow-sm border-l-4 border-blue-500">
+                                <h4 class="text-sm font-semibold text-blue-700 uppercase tracking-wider">Saldo Bersih</h4>
+                                <p class="text-xl font-bold text-blue-900 mt-1">
+                                    Rp {{ number_format($saldo_bersih, 0, ',', '.') }}
+                                </p>
+                            </div>
+
                         </div>
-                        <div class="bg-red-100 p-4 rounded-lg shadow-sm">
-                            <h4 class="text-sm font-semibold text-red-700">Total Pengeluaran</h4>
-                            <p class="text-xl font-bold text-red-900">Rp 3.500.000</p>
+                    </div>
+                    <div class="p-8">
+                        <div class="bg-white p-6 rounded-xl shadow-sm">
+                            <h3 class="text-lg font-bold mb-4">Riwayat Terakhir</h3>
+                            <table class="w-full text-left">
+                                <thead>
+                                    <tr>
+                                        <th class="border-b p-2">Tanggal</th>
+                                        <th class="border-b p-2">Deskripsi</th>
+                                        <th class="border-b p-2">Kategori</th>
+                                        <th class="border-b p-2">Jumlah (Rp)</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @foreach ($transactions as $transaction)
+                                        
+                                        <tr class="{{ $transaction->tipe == 'pemasukan' ? 'bg-green-50' : 'bg-red-50' }}">
+                                            <td class="border-b p-2">
+                                                {{ \Carbon\Carbon::parse($transaction->tanggal)->format('d M Y') }}
+                                            </td>
+                                            
+                                            <td class="border-b p-2">{{ $transaction->deskripsi }}</td>
+                                            <td class="border-b p-2">{{ $transaction->category->nama_kategori }}</td>
+                                            
+                                            <td class="border-b p-2 font-bold">
+                                                {{-- Tambah simbol + atau - --}}
+                                                {{ $transaction->tipe == 'pemasukan' ? '+' : '-' }} 
+                                                Rp {{ number_format($transaction->jumlah, 0, ',', '.') }}
+                                            </td>
+                                            
+                                        </tr>
+                                    @endforeach
+                                </tbody>
+                            </table>
                         </div>
-                        <div class="bg-blue-100 p-4 rounded-lg shadow-sm">
-                            <h4 class="text-sm font-semibold text-blue-700">Saldo Bersih</h4>
-                            <p class="text-xl font-bold text-blue-900">Rp 1.500.000</p>
-                        </div>
+                    </div>
                 </div>
-            <div class="p-8">
-                <div class="bg-white p-6 rounded-xl shadow-sm">
-                    <h3 class="text-lg font-bold mb-4">Riwayat Terakhir</h3>
-                    <table class="w-full text-left">
-                        <thead>
-                            <tr>
-                                <th class="border-b p-2">Tanggal</th>
-                                <th class="border-b p-2">Deskripsi</th>
-                                <th class="border-b p-2">Kategori</th>
-                                <th class="border-b p-2">Jumlah (Rp)</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            @foreach ($transactions as $transaction)
-                                
-                                <tr class="{{ $transaction->tipe == 'pemasukan' ? 'bg-green-50' : 'bg-red-50' }}">
-                                    <td class="border-b p-2">
-                                        {{ \Carbon\Carbon::parse($transaction->tanggal)->format('d M Y') }}
-                                    </td>
-                                    
-                                    <td class="border-b p-2">{{ $transaction->deskripsi }}</td>
-                                    <td class="border-b p-2">{{ $transaction->category->nama_kategori }}</td>
-                                    
-                                    <td class="border-b p-2 font-bold">
-                                        {{-- Tambah simbol + atau - --}}
-                                        {{ $transaction->tipe == 'pemasukan' ? '+' : '-' }} 
-                                        Rp {{ number_format($transaction->jumlah, 0, ',', '.') }}
-                                    </td>
-                                </tr>
-                            @endforeach
-                        </tbody>
-                </div>
-            </div>
-        </main>
+            </main>
+        </div>
     </div>
 </body>

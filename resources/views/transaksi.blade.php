@@ -38,7 +38,9 @@
                 ">
                     📝 Transaksi
                 </a>
-
+                <a href="{{ url('/bank') }}" class="block px-4 py-3 rounded-lg hover:bg-slate-600 ">
+                    🏦 Bank
+                </a>
                 </nav>
         </aside>
        <main class="flex-1 flex flex-col overflow-y-auto">
@@ -78,6 +80,24 @@
                                         {{-- Tambah simbol + atau - --}}
                                         {{ $transaction->tipe == 'pemasukan' ? '+' : '-' }} 
                                         Rp {{ number_format($transaction->jumlah, 0, ',', '.') }}
+                                    </td>
+                                    <td class="border-b p-2">
+                                        <div class="\flex items-center gap-5\">
+                                            <a href="{{ url('edit/' . $transaction->id) }}" 
+                                            class="bg-amber-500 hover:bg-amber-600 text-white px-3 py-1 rounded text-sm font-medium transition m-2">
+                                            Edit
+                                            </a>
+
+                                            <form action="{{ url('delete/' . $transaction->id) }}" method="POST" class="inline" 
+                                                onsubmit="return confirm('Yakin mau menghapus data ini?')">
+                                                @csrf
+                                                @method('DELETE')
+                                                <button type="submit" 
+                                                        class="bg-red-600 hover:bg-red-700 text-white px-3 py-1 rounded text-sm font-medium transition">
+                                                    Hapus
+                                                </button>
+                                            </form>
+                                        </div>
                                     </td>
                                 </tr>
                             @endforeach
